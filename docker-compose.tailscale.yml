@@ -1,0 +1,17 @@
+name: devotion-tailscale
+
+services:
+  tailscale:
+    image: tailscale/tailscale
+    container_name: immich_tailscale
+    capp_add:
+      - net_admin
+    volumes:
+      - ./tailscale/state:/var/lib/tailscale
+      - ./tailscale/config:/config
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    env_file:
+      - .tailscale.env
+    hostname: immich
+    restart: always
